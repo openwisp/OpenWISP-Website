@@ -240,25 +240,27 @@ type, its input, the label, the notes and the targets are filled in.
 Running a dry run, starting a mass command, listing the mass commands
 which were sent and reading the detail of one of them are all available
 over REST, while following a rollout as it happens is done through the
-WebSocket API. They are described in the ``docs/user/rest-api.rst`` and
-``docs/user/websocket-api.rst`` documentation of the
-``gsoc26-mass-commands`` branch used by the page which follows a rollout.
+WebSocket API. They are described in the `REST API
+<https://openwisp.io/docs/dev/controller/user/rest-api.html#dry-run-mass-command>`_
+and `WebSocket API
+<https://openwisp.io/docs/dev/controller/user/websocket-api.html#mass-command-updates>`_
+documentation.
 
 Current State
 -------------
 
-We are maintaining the ``gsoc26-mass-commands`` branch of
-`openwisp-controller <https://github.com/openwisp/openwisp-controller>`_
-as the parent branch of all the mass command work. The model, the REST
-API, the admin workflow and the execution from the device list have all
-been merged into it. The feature is documented in the branch
-documentation, both for the admin workflow and for the REST and WebSocket
-APIs.
+All the mass command work was developed in the ``gsoc26-mass-commands``
+branch of `openwisp-controller
+<https://github.com/openwisp/openwisp-controller>`_, where the model, the
+REST API, the admin workflow and the execution from the device list were
+merged one at a time. The whole feature branch has now been merged into
+``master``.
 
-Mass commands are therefore not available in ``master`` yet: the feature
-branch is proposed for it in a single pull request, and once that is
-reviewed, tested and validated, mass commands will be released with the
-next version of OpenWISP.
+Mass commands are available in ``master`` and will ship with the next
+release of OpenWISP. The feature is documented in the `Mass Commands
+<https://openwisp.io/docs/dev/controller/user/shell-commands.html#mass-commands>`_
+section of the openwisp-controller documentation, together with the REST
+and WebSocket APIs.
 
 You can follow the development process and explore the implementation
 details in the following pull requests.
@@ -277,11 +279,11 @@ Merged into the feature branch:
 - `[ci] Enabled CI on gsoc26-mass-commands branch #1366
   <https://github.com/openwisp/openwisp-controller/pull/1366>`_
 
-Still open:
+Merged into ``master``:
 
 - `[feature:gsoc26] Mass Commands #1490
   <https://github.com/openwisp/openwisp-controller/pull/1490>`_, which
-  brings the whole feature branch into ``master``
+  brought the whole feature branch into ``master``
 
 My Experience
 -------------
@@ -323,12 +325,6 @@ batch is running. I want the feature to recover from these situations on
 its own and always leave the batch in a consistent state, so that an
 operator can trust the result of a rollout without checking device by
 device.
-
-My goal is to get all the features of this project merged into the `master
-<https://github.com/openwisp/openwisp-controller/tree/master>`_ branch of
-`openwisp-controller <https://github.com/openwisp/openwisp-controller>`_,
-so that the mass commands feature can ship completely in the next release
-of OpenWISP.
 
 Another extension of this work is the command model itself, together with
 its admin view. The way recent commands are exposed today comes with a
