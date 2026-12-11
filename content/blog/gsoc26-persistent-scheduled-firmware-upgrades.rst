@@ -273,18 +273,23 @@ rather than letting the two collide.
 Current state
 -------------
 
-Both features are complete and in final review, with the same capabilities
-in the `Django <https://www.djangoproject.com/>`_ admin and the REST API,
-``openwisp_firmware_upgrader/tests/test_selenium.py`` browser tests for
-the scheduling flow, and documentation with screenshots. The work is
-tracked in `issue #379
+Both features are complete and merged into ``master``, with the same
+capabilities in the `Django <https://www.djangoproject.com/>`_ admin and
+the REST API, ``openwisp_firmware_upgrader/tests/test_selenium.py``
+browser tests for the scheduling flow, and documentation with screenshots.
+The work was tracked in `issue #379
 <https://github.com/openwisp/openwisp-firmware-upgrader/issues/379>`_ for
 the persistent retries and `issue #380
 <https://github.com/openwisp/openwisp-firmware-upgrader/issues/380>`_ for
-the scheduled execution, and is going in through `[feature] Add persistent
-and scheduled mass upgrades #492
-<https://github.com/openwisp/openwisp-firmware-upgrader/pull/492>`_ for
-the next release.
+the scheduled execution, and went in through `[feature] Add persistent and
+scheduled mass upgrades #492
+<https://github.com/openwisp/openwisp-firmware-upgrader/pull/492>`_. It
+will ship with the next release, and is documented in the `Persistent Mass
+Upgrades
+<https://openwisp.io/docs/dev/firmware-upgrader/user/persistent-mass-upgrades.html>`_
+and `Scheduled Mass Upgrades
+<https://openwisp.io/docs/dev/firmware-upgrader/user/scheduled-mass-upgrades.html>`_
+pages.
 
 Driving it over the REST API takes the same two options. A POST to a
 build's upgrade endpoint with ``is_persistent`` and an optional,
@@ -303,10 +308,9 @@ later:
 Leave ``scheduled_at`` out to upgrade immediately. The backoff schedule,
 reminder cadence and scheduling window are all tunable through settings
 such as ``OPENWISP_FIRMWARE_UPGRADER_PERSISTENT_RETRY_OPTIONS`` and
-``OPENWISP_FIRMWARE_UPGRADER_SCHEDULE_MIN_DELAY``. The new fields will
-land in the `REST API reference
-<https://openwisp.io/docs/dev/firmware-upgrader/user/rest-api.html>`_ once
-this ships.
+``OPENWISP_FIRMWARE_UPGRADER_SCHEDULE_MIN_DELAY``. The new fields are
+described in the `REST API reference
+<https://openwisp.io/docs/dev/firmware-upgrader/user/rest-api.html#perform-batch-upgrade>`_.
 
 My Experience
 -------------
@@ -342,17 +346,13 @@ that here now that GSoC is wrapping up.
 What's Next?
 ------------
 
-The main thing left is closing out the review on the final pull request so
-persistent and scheduled upgrades land in an upcoming firmware upgrader
-release.
-
-There is also one edge I want to tighten: if the group or location a
+There is one edge I still want to tighten: if the group or location a
 scheduled upgrade targets is deleted before it runs, that should fail
 loudly rather than silently widening to the whole category.
 
 The upgrader still has plenty I want to get to, so I do not plan to
-disappear once this merges. Thanks to `Federico Capoano (nemesifier)
-<https://github.com/nemesifier>`_, `Gagan Deep (pandafy)
+disappear now that this is merged. Thanks to `Federico Capoano
+(nemesifier) <https://github.com/nemesifier>`_, `Gagan Deep (pandafy)
 <https://github.com/pandafy>`_, and `Oliver Kraitschy (okraits)
 <https://github.com/okraits>`_ for the mentorship, and to the OpenWISP
 community for a genuinely good summer.
