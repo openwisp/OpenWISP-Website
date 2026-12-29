@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 406"
+     role="img" aria-labelledby="title description">
+  <title id="title">Pull requests opened across OpenWISP</title>
+  <desc id="description">
+    Each bar shows pull requests from current organization members in charcoal
+    and all other authors, including bots, in orange. The percentage is the
+    external share of each year's total. 2026 runs through December 29.
+  </desc>
+  <rect width="870" height="406" fill="#fff"/>
+  <path d="M10 59H860 M10 126H860 M10 193H860 M10 260H860 M10 327H860 M10 394H860"
+        stroke="#dedede" stroke-width="2"/>
+  <!-- Use one horizontal scale so the bar segments are in units of PRs. -->
+  <g transform="translate(96 0) scale(.096 1)" stroke-width="34">
+    <path stroke="#313131" d="M0 93h574 M0 160h291 M0 227h416 M0 294h586 M0 361h1466"/>
+    <path stroke="#ed7800" d="M574 93h231 M291 160h169 M416 227h560 M586 294h824 M1466 361h1659"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="26" fill="#242424" text-anchor="end">
+    <g font-weight="bold">
+      <text x="78" y="41">Year</text>
+      <text x="96" y="41" text-anchor="start">Pull requests</text>
+      <rect x="408" y="21" width="21" height="21" fill="#313131"/>
+      <text x="437" y="41" text-anchor="start">Members</text>
+      <rect x="605" y="21" width="21" height="21" fill="#ed7800"/>
+      <text x="634" y="41" text-anchor="start">External</text>
+      <text x="852" y="41">Total</text>
+    </g>
+    <g transform="translate(0 102)">
+      <text x="78">2022</text>
+      <text x="552">574</text>
+      <text x="747">231 (29%)</text>
+      <text x="852" font-weight="bold">805</text>
+    </g>
+    <g transform="translate(0 169)">
+      <text x="78">2023</text>
+      <text x="552">291</text>
+      <text x="747">169 (37%)</text>
+      <text x="852" font-weight="bold">460</text>
+    </g>
+    <g transform="translate(0 236)">
+      <text x="78">2024</text>
+      <text x="552">416</text>
+      <text x="747">560 (57%)</text>
+      <text x="852" font-weight="bold">976</text>
+    </g>
+    <g transform="translate(0 303)">
+      <text x="78">2025</text>
+      <text x="552">586</text>
+      <text x="747">824 (58%)</text>
+      <text x="852" font-weight="bold">1,410</text>
+    </g>
+    <g transform="translate(0 370)">
+      <text x="78">2026</text>
+      <text x="552">1,466</text>
+      <text x="747">1,659 (53%)</text>
+      <text x="852" font-weight="bold">3,125</text>
+    </g>
+  </g>
+</svg>
