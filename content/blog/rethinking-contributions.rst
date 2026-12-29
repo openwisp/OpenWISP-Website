@@ -1,5 +1,5 @@
-Rethinking Contributions: Backlog Sprints, Stricter Rules and Onboarding
-========================================================================
+OpenWISP Under Pressure: Rethinking Contributions in the Age of AI
+==================================================================
 
 :date: 2026-12-29
 :author: Federico Capoano
@@ -18,29 +18,13 @@ opened 231 pull requests (PRs) across OpenWISP. **By December 29, 2026,
 they'd opened 1,659 for the year, an increase of 618%.** We can't keep up
 with that growth and still give each change the review it deserves.
 
-For this comparison, **external contributors** are authors who aren't
-currently members of the OpenWISP GitHub organization. I counted each PR
-they opened as one contribution, whether it's still open, merged or closed
-without merging.
-
-Every time we stop working on a release or debugging a problem to sort
-through another batch of poorly researched pull requests, we lose focus.
-The noise also makes it harder to spot the contributions that deserve our
-attention.
-
-Our continuous integration (CI) systems get overloaded too. While the test
-suites run on patches the authors haven't even tried, other contributors
-wait for their builds to start. Generating throwaway code with AI and
-running it through CI over and over wastes electricity.
-
-**What worries me most is the pressure to merge changes before we've
-tested them thoroughly.** Rushing a review increases the risk of shipping
-bugs and security vulnerabilities to everyone who relies on OpenWISP.
-
-We already ask contributors to take responsibility for what they submit
-and help review each other's work. I think we need to go a step further
-and set aside time each month to clear the backlog, even if that means
-temporarily limiting new pull requests.
+**AI has made code cheap to produce. It hasn't made that code nearly as
+cheap to understand, test, integrate or maintain.** When a contributor
+lets an agent write a patch they don't understand and sends it to us
+anyway, the work they skipped lands on a maintainer's desk. We have to
+figure out whether the problem is real, whether the fix makes sense and
+what we'll be on the hook for if we merge it. More code can leave the
+project with more work and nothing useful to show for it.
 
 What changed
 ------------
@@ -50,17 +34,29 @@ a contributor opened a pull request, we'd usually agreed on what needed
 fixing. Sometimes the investigation alone revealed that another change had
 already solved the problem.
 
-Many of our older issues say very little about the expected behavior.
-Increasingly, we see contributors hand one of these issues to an AI coding
-agent and submit the result without understanding how the code works or
-checking that they can reproduce the problem. The agent can write both the
-patch and a test based on the same mistaken assumption.
+Years of old issues, many of which say little about what the software
+should do, give agents plenty to work on. I've watched contributors hand
+one of these issues to an agent and submit the result without even
+checking whether they can reproduce the problem. The agent can write a
+patch and a test that both make the same wrong assumption. A green
+checkmark won't tell us that we've solved the wrong problem.
 
-**The cost of opening a pull request has fallen much faster than the cost
-of reviewing it.** When the author can't explain the change, a maintainer
-has to reconstruct the original problem, check what has changed since then
-and decide whether we still want to solve it that way. Meanwhile, somebody
-who did that work before submitting a patch is waiting for a review.
+Every time we stop debugging a problem or preparing a release to sort
+through another batch of these PRs, we lose focus. The people who did the
+work before opening a PR wait longer, and their patches are harder to spot
+in the noise. That wears us down. How much time do we have left to
+actually maintain OpenWISP if we spend it doing the work PR authors
+skipped?
+
+Our continuous integration (CI) systems get overloaded too. Running whole
+test suites over and over on throwaway patches the authors haven't tried
+burns compute time and wastes electricity. Meanwhile, everyone else is
+waiting for a runner.
+
+**What worries me most is the pressure to clear the queue by merging
+changes before we've tested them thoroughly.** We can close a PR that
+wastes our time. Once we merge one that introduces a bug or a security
+vulnerability, everyone who relies on OpenWISP can end up paying for it.
 
 External contributions have increased by 618% since 2022
 --------------------------------------------------------
@@ -72,11 +68,68 @@ less than eight weeks as they did in all of 2022.**
     :alt: Pull requests by year (members, external, total): 2022: 574, 231 (29%), 805; 2023: 291, 169 (37%), 460; 2024: 416, 560 (57%), 976; 2025: 586, 824 (58%), 1,410; through December 29, 2026: 1,466, 1,659 (53%), 3,125.
 
 After a dip in 2023, contributions from outside the organization rose by
-231% in 2024, 47% in 2025 and 101% in 2026.
+231% in 2024, 47% in 2025 and 101% in 2026. Members opened more PRs too,
+but what matters for moderation and review is that we had 1,428 more
+external PRs to sort through in 2026 than in 2022. Organization members
+generally know the codebase, our contribution standards, what the project
+is trying to do and why we made earlier technical decisions. Their work
+still needs review, and plenty of people outside the organization submit
+PRs worth our time.
 
-I collected the figures using the GitHub Search API. For all five years, I
-grouped PRs by the 18 current members under "Members", including any they
-opened before joining.
+I used the GitHub Search API to count PRs opened each year, whether
+they're still open, merged or closed without merging. For all five years,
+I counted PRs from the 18 current OpenWISP GitHub organization members
+under "Members", including PRs they opened before joining. Everyone else
+is counted under "External", including automated bot contributions.
+
+These figures show how much the volume has grown. They don't tell us what
+percentage of PRs were generated by AI. When I talk about AI spam, I'm
+talking about what I've seen maintaining OpenWISP.
+
+Using AI responsibly
+--------------------
+
+Would you ...
+
+- board a commercial flight with **a pilot who doesn't understand
+  aviation** just because the plane has an autopilot?
+- let **someone with no medical training** operate on your brain because
+  they have an AI medical assistant?
+- trust **someone who's never studied structural engineering** to design a
+  skyscraper because AI did the calculations?
+
+Of course not. **Yet in IT we're encouraging behavior we'd call reckless
+in those professions.** We tell people they can use AI to change critical
+software they don't understand, then expect experienced engineers to catch
+their mistakes. A software patch doesn't have to carry the same immediate
+risk as brain surgery for that double standard to be absurd.
+
+**Access to a powerful tool doesn't give you the skills to judge its
+output.** Code that looks convincing can give you a false sense that you
+know what you're doing. Engineering reliable software means knowing how to
+check what happens when your assumptions are wrong. Skip that and you
+waste a reviewer's time. **If the mistake gets through, you put someone
+else's system at risk.**
+
+Organizations around the world use OpenWISP to configure routers, deploy
+firmware and control access to their networks. A mistake in a permission
+check could let an administrator change the configuration of another
+organization's devices. Our `threat model
+<https://openwisp.io/docs/dev/security/threat-model.html>`_ explains why
+we take that risk seriously.
+
+Using AI doesn't relieve you of professional responsibility. Somebody
+still has to stand behind the correctness and security of the code and
+deal with the fallout if it breaks. **If you knowingly submit a patch you
+can't evaluate, you're dumping that responsibility on the maintainers.**
+
+I've had excellent results `using AI to track down intermittent test
+failures <{filename}./hunting-flaky-ci-tests-with-ai.rst>`_. I still had
+to decide which changes made sense and verify they actually reduced the
+failures. **If you can't explain what your patch does, why it's needed and
+how you know it works, don't submit it.** Learn what you need to learn
+first. If you know you can't vouch for your own patch, why should we be
+expected to do that work for you?
 
 OpenWISP is not an easy way into GSoC!
 --------------------------------------
@@ -86,23 +139,17 @@ Some AI models tell prospective `Google Summer of Code
 OpenWISP because there's supposedly little competition and it's easy to
 get selected. **That's terrible advice.**
 
-We've had applicants send us one untested, AI-generated PR after another
-and insist we review them. **Some have never even used OpenWISP.** They
-can't explain how the system works. Every time a maintainer has to do the
-investigation and testing the author skipped, there's less time left for
-mentoring.
+When applicants treat a PR as a box to tick on the way to getting
+selected, AI makes it easy to tick that box over and over. We've had
+applicants send us one untested, AI-generated PR after another and insist
+we review them. **Some have never even used OpenWISP.** Every hour we
+spend sorting through those PRs is an hour we can't spend mentoring people
+who came here to learn and contribute.
 
 That misses the whole point of GSoC. It's an opportunity to become an
 active member of an open source community. If you want to contribute,
 install OpenWISP, reproduce a problem a user reported and help them verify
 the fix. You've helped both the user and the maintainer.
-
-Organizations around the world use OpenWISP to configure routers, deploy
-firmware and control access to their networks. A mistake in a permission
-check could let an administrator change the configuration of another
-organization's devices. Our `threat model
-<https://openwisp.io/docs/dev/security/threat-model.html>`_ explains why
-we take that risk seriously.
 
 **If you're new to open source and genuinely interested in network
 automation and management, we'd like to hear from you.** If you're only
@@ -112,8 +159,18 @@ project.
 Read `what we look for in GSoC applicants
 <https://openwisp.io/docs/dev/developer/google-summer-of-code.html#traits-we-look-for-in-applicants>`_.
 
-Joining the OpenWISP Organization
----------------------------------
+Stricter rules and a way into OpenWISP
+--------------------------------------
+
+Our `Anti AI Spam Policy
+<https://openwisp.io/docs/dev/general/code-of-conduct.html#anti-ai-spam-policy>`_
+allows AI assistance and requires you to understand, test and be able to
+explain every change you submit. We've had moderate success enforcing that
+policy with `openwisp-actions
+<https://github.com/openwisp/openwisp-actions>`_. I want us to get
+stricter about what we spend time reviewing. We can teach our bots to
+reject obvious spam and save human reviews for contributions that need
+them.
 
 Our `contributor onboarding process
 <https://openwisp.io/docs/dev/developer/contributor-onboarding.html>`_
@@ -127,18 +184,19 @@ We look for contributors who genuinely want to help OpenWISP grow. You
 show that when you help a newcomer get their first patch ready for review
 or improve the documentation after answering the same question twice.
 
-**If you plan to apply for GSoC, we strongly recommend completing
-onboarding first.** We receive hundreds of applications and can't review
-them all. Onboarding helps us distinguish applicants who are serious about
-contributing to OpenWISP from those who just send us low-effort
-AI-generated patches. We give priority to applicants who have already done
-useful work in the community.
+**We won't consider GSoC applicants who haven't completed onboarding.** We
+receive hundreds of applications and can't review them all. Onboarding
+helps us distinguish applicants who are serious about contributing to
+OpenWISP from those who just send us low-effort AI-generated patches.
 
-Similar initiatives in other open source projects and their results
--------------------------------------------------------------------
+How other projects are handling the same pressure
+-------------------------------------------------
+
+Backlog reduction and maintenance sprints
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **A sprint can clear a backlog quickly. Keeping it small takes regular
-work.** Here's what other projects found:
+work.** Here's what other projects found when they tackled their backlogs:
 
 - Drupal's `2012 documentation cleanup
   <https://www.drupal.org/project/documentation/issues/1421874>`_ drew few
@@ -162,9 +220,10 @@ work.** Here's what other projects found:
   switched to release preparation.
 
 `Kubernetes teams <https://www.kubernetes.dev/docs/guide/issue-triage/>`_
-report that regular triage helps them respond sooner. For OpenWISP, the
-question is whether repeating the exercise would save us more review time
-than we spend on it.
+report that regular triage helps them respond sooner.
+
+Restrictions on external contributions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Some projects have also restricted incoming PRs in response to AI spam.
 `Ghostty
@@ -173,6 +232,9 @@ requires a maintainer to vouch for contributors. The source-available
 project `tldraw <https://github.com/tldraw/tldraw/issues/7695>`_ announced
 a temporary policy of automatically closing PRs from outside contributors.
 Neither source reports how many review hours that saved.
+
+Changes to GSoC participation and selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Other GSoC mentoring organizations took different approaches in 2026:
 
@@ -188,7 +250,7 @@ Other GSoC mentoring organizations took different approaches in 2026:
   <https://github.com/oppia/oppia/wiki/Google-Summer-of-Code-2026>`_
   required contributors to complete onboarding before applying for GSoC.
   That meant getting work merged and becoming a collaborator in the
-  relevant repository. At OpenWISP, onboarding is optional.
+  relevant repository.
 - `Zulip
   <https://blog.zulip.com/2026/12/17/about-gsoc-2027-participation/>`_
   reported that community PRs had more than doubled while maintainers had
@@ -205,37 +267,58 @@ Other GSoC mentoring organizations took different approaches in 2026:
   allowed AI for research and translation but required applicants to write
   their own proposals and be ready to defend every line in an interview.
 
-These GSoC organizations are becoming more selective about whose PRs they
-review or which proposals they consider. So are we. **We believe closing
-the door to outside contributions altogether would hurt both OpenWISP and
-open source.** A first-time contributor who fixes a bug today could be
-maintaining that module a few years from now.
-
-We want to reduce AI spam by teaching our bots to spot obvious cases and
-automatically reject or ignore them. Our selection process also encourages
-applicants to do work the community needs, like reproducing bugs and
-testing other people's patches.
+We're getting `more selective too
+<https://openwisp.io/docs/dev/developer/contributor-onboarding.html>`_,
+but we believe that **closing the door to outside contributions altogether
+would hurt both OpenWISP and open source.** A first-time contributor who
+fixes a bug today could be maintaining that module a few years from now.
+We can make it easier for that person to find work worth doing by cleaning
+up the backlog.
 
 Fewer open issues and PRs, fewer targets for AI spam
 ----------------------------------------------------
 
 **At the time of writing, we have approximately 573 open issues and 260
-open pull requests.** If we leave an issue open after fixing a bug,
-someone may ask an AI agent to fix it again. When an existing PR sits
-unnoticed, we risk getting several more for the same issue.
+open pull requests.** Every obsolete or vague issue is an invitation to
+ask an agent for a fix nobody needs or has agreed on. When an existing PR
+sits unnoticed, we risk getting several more for the same issue. The
+longer we spend sorting through those patches, the less time we have to
+clean up the backlog that gave people something to point their agents at
+in the first place.
 
-To bring both queues down, we could try a maintenance sprint for one week
-each month, picking a few repositories where maintainers have time to
-review changes together.
+Even if the AI spam stopped tomorrow, a smaller backlog would make good
+PRs easier to review. With fewer active issues to keep in our heads, we're
+more likely to remember what people already discussed, which approaches we
+ruled out and why. We can spend more time checking whether a contribution
+solves the problem and less time digging through years of comments to
+reconstruct what we agreed on.
 
-During that week we'd ask external contributors to focus on those
+To fix outstanding problems and get both queues back to a size we can
+manage, we could start with a one-week maintenance sprint each month. We'd
+pick a few repositories where maintainers and contributors have time to
+work through those problems together.
+
+**At that pace, we'd spend roughly a quarter of our working weeks on
+sprints.** That's a lot of time to set aside when we're already struggling
+to get releases out. My bet is that working through these problems
+together now will save us much more time later: fewer speculative PRs to
+moderate, fewer old issues to investigate from scratch and fewer duplicate
+patches to review.
+
+As the workload eases, we can shorten the sprints or hold them less often.
+If it picks up again, we can set aside more time for them.
+
+During a sprint we'd ask external contributors to focus on those
 repositories and temporarily restrict their ability to open new PRs
-elsewhere. **This is a proposal. Our contribution rules haven't changed.**
+elsewhere. **This is a proposal.** Normal contribution rules would apply
+between sprints.
 
 During the sprint we'd:
 
+- Fix open issues, test the solutions and open new PRs for those fixes.
 - Review outstanding PRs, merge those that are ready, request specific
-  changes or explain why we're closing them.
+  changes and close stale PRs that are no longer relevant, with an
+  explanation.
 - Reproduce reported bugs, consolidate duplicates and close obsolete
   issues.
 - Clarify the expected behavior on each issue we keep and link any work in
@@ -248,38 +331,15 @@ My prediction
 
 If we cut the number of open issues by 90%, from about 573 to 57, and
 clearly define the ones we keep, I expect fewer speculative PRs from
-external contributors and less overhead for maintainers.
+external contributors and less overhead for maintainers. **That 90% is an
+example, not a target.** If an issue still needs work, we shouldn't close
+it just to make the numbers look good.
 
-Next year I'll use the GitHub Search API again to calculate how much
-external contributions have changed over four years.
+Next year I'll use the GitHub Search API again to compare how many
+external PRs were opened and how many were merged over comparable periods.
+If we get fewer submissions and still merge as many worthwhile changes,
+that's a better sign than a quieter queue alone.
 
-Using AI responsibly
---------------------
-
-We've had moderate success using `openwisp-actions
-<https://github.com/openwisp/openwisp-actions>`_ to deal with AI spam. Our
-`Anti AI Spam Policy
-<https://openwisp.io/docs/dev/general/code-of-conduct.html#anti-ai-spam-policy>`_
-allows AI assistance. You must understand, test and be able to explain
-every change you submit.
-
-I've had excellent results `using AI to track down intermittent test
-failures <{filename}./hunting-flaky-ci-tests-with-ai.rst>`_.
-
-**AI can extend your skills, but it can't do your thinking for you.** You
-can be new to open source and still bring valuable skills to OpenWISP.
-Depending on the change, you might need to understand networking,
-operating systems, web design or user experience.
-
-Would you board a plane with an untrained pilot just because it has an
-autopilot? Would you let someone with no medical training operate on your
-brain? Would you trust someone who'd never studied structural engineering
-to design a skyscraper?
-
-So why do we accept a lower standard for critical software? OpenWISP
-controls who can access a network and what firmware runs on its routers.
-We need to stop treating access to an AI agent as a substitute for the
-skills it takes to change that software safely.
-
-**If you can't judge whether a patch is safe, learn the fundamentals
-before you submit it.**
+What I really want back is time to fix bugs, ship releases and help people
+who want to make OpenWISP better. An AI agent can crank out another patch
+in minutes. It can't give us that time back.
