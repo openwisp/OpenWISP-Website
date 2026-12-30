@@ -123,13 +123,35 @@ still has to stand behind the correctness and security of the code and
 deal with the fallout if it breaks. **If you knowingly submit a patch you
 can't evaluate, you're dumping that responsibility on the maintainers.**
 
-I've had excellent results `using AI to track down intermittent test
-failures <{filename}./hunting-flaky-ci-tests-with-ai.rst>`_. I still had
-to decide which changes made sense and verify they actually reduced the
-failures. **If you can't explain what your patch does, why it's needed and
-how you know it works, don't submit it.** Learn what you need to learn
-first. If you know you can't vouch for your own patch, why should we be
-expected to do that work for you?
+AI can take real work off our plate when we give it a job we know how to
+check. I've had excellent results `using AI to track down intermittent
+test failures <{filename}./hunting-flaky-ci-tests-with-ai.rst>`_. I still
+had to decide which changes made sense and verify they actually reduced
+the failures.
+
+The same approach helps us make OpenWISP more secure. Building OpenWISP
+Companion's `on-demand AI review workflow
+<https://github.com/openwisp/openwisp-actions#on-demand-ai-review>`_ took
+a lot of work, and it's paid off. The reviews have flagged problems we
+could verify and fix before merging. During ``/review``, the AI reviewer
+checks whether a change touches the security perimeter defined in our
+`threat model <https://openwisp.io/docs/dev/security/threat-model.html>`_.
+If it does, the reviewer flags the change for a follow-up
+``/security-review``. We still check the findings ourselves and make the
+call on what to merge.
+
+A structural engineer can use AI to run the numbers, but the engineer
+still has to understand the design, check the assumptions and decide
+whether it's safe. When you guide an AI agent through a software change,
+you're the one who decides what the software should do and how to verify
+it. Test that the patch solves the original problem and doesn't break
+behavior people already rely on. When it falls short, work out why, revise
+it and test it again.
+
+**If you can't explain what your patch does, why it's needed and how you
+know it works, don't submit it.** Learn what you need to learn first. If
+you know you can't vouch for your own patch, why should we be expected to
+do that work for you?
 
 OpenWISP is not an easy way into GSoC!
 --------------------------------------
