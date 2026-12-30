@@ -3,8 +3,8 @@
   <title id="title">Pull requests opened across OpenWISP</title>
   <desc id="description">
     Each bar shows pull requests from current organization members in charcoal
-    and all other authors, including bots, in orange. The percentage is the
-    external share of each year's total. 2026 runs through December 29.
+    and all other authors, including bots, in orange. 2026 runs through
+    December 29.
   </desc>
   <rect width="870" height="406" fill="#fff"/>
   <path d="M10 59H860 M10 126H860 M10 193H860 M10 260H860 M10 327H860 M10 394H860"
@@ -27,31 +27,31 @@
     <g transform="translate(0 102)">
       <text x="78">2022</text>
       <text x="552">574</text>
-      <text x="747">231 (29%)</text>
+      <text x="747">231</text>
       <text x="852" font-weight="bold">805</text>
     </g>
     <g transform="translate(0 169)">
       <text x="78">2023</text>
       <text x="552">291</text>
-      <text x="747">169 (37%)</text>
+      <text x="747">169</text>
       <text x="852" font-weight="bold">460</text>
     </g>
     <g transform="translate(0 236)">
       <text x="78">2024</text>
       <text x="552">416</text>
-      <text x="747">560 (57%)</text>
+      <text x="747">560</text>
       <text x="852" font-weight="bold">976</text>
     </g>
     <g transform="translate(0 303)">
       <text x="78">2025</text>
       <text x="552">586</text>
-      <text x="747">824 (58%)</text>
+      <text x="747">824</text>
       <text x="852" font-weight="bold">1,410</text>
     </g>
     <g transform="translate(0 370)">
       <text x="78">2026</text>
       <text x="552">1,466</text>
-      <text x="747">1,659 (53%)</text>
+      <text x="747">1,659</text>
       <text x="852" font-weight="bold">3,125</text>
     </g>
   </g>

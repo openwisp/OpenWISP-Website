@@ -65,7 +65,7 @@ External contributions have increased by 618% since 2022
 less than eight weeks as they did in all of 2022.**
 
 .. image:: {static}/images/blog/rethinking-contributions/pull-requests.svg
-    :alt: Pull requests by year (members, external, total): 2022: 574, 231 (29%), 805; 2023: 291, 169 (37%), 460; 2024: 416, 560 (57%), 976; 2025: 586, 824 (58%), 1,410; through December 29, 2026: 1,466, 1,659 (53%), 3,125.
+    :alt: Pull requests by year (members, external, total): 2022: 574, 231, 805; 2023: 291, 169, 460; 2024: 416, 560, 976; 2025: 586, 824, 1,410; through December 29, 2026: 1,466, 1,659, 3,125.
 
 After a dip in 2023, contributions from outside the organization rose by
 231% in 2024, 47% in 2025 and 101% in 2026. Members opened more PRs too,
@@ -146,10 +146,16 @@ we review them. **Some have never even used OpenWISP.** Every hour we
 spend sorting through those PRs is an hour we can't spend mentoring people
 who came here to learn and contribute.
 
-That misses the whole point of GSoC. It's an opportunity to become an
-active member of an open source community. If you want to contribute,
-install OpenWISP, reproduce a problem a user reported and help them verify
-the fix. You've helped both the user and the maintainer.
+We're not the only ones seeing this. In the 2026 preprint `Mentorship,
+Interrupted <https://arxiv.org/html/2610.38167v1#S4>`_, GSoC mentors
+reported that AI made it harder to tell what applicants actually
+understood from their proposals and early contributions. They spent more
+time checking the work and less time mentoring.
+
+Spamming maintainers misses the whole point of GSoC. It's an opportunity
+to become an active member of an open source community. If you want to
+contribute, install OpenWISP, reproduce a problem a user reported and help
+them verify the fix. You've helped both the user and the maintainer.
 
 **If you're new to open source and genuinely interested in network
 automation and management, we'd like to hear from you.** If you're only
