@@ -11,9 +11,9 @@
     tinyexec "^1.0.1"
 
 "@babel/cli@^7.24.8":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/cli/-/cli-7.29.7.tgz#ae6bd1b11ede44b46ea5624892f62724c4a20ccb"
-  integrity sha512-/75HwRbAYPqXv/Ax1h7Fg3IZfXgdU98jnA8H93/m/QBaPV3Hp5ICoLqzGYye1yHBCgpmXvtqgSUN8oOKX5tojQ==
+  version "7.29.20"
+  resolved "https://registry.yarnpkg.com/@babel/cli/-/cli-7.29.20.tgz#8c40861465ea2b02185e841bf159cdcf95ac896f"
+  integrity sha512-D6IGl+j4Lzx+Yo31H0bEMBext9LrCRP8nxDRQjNP9eAzYJUchg9UjAe7TS9Z+MiMXOeMovICbPlS78/Iu7VsBA==
   dependencies:
     "@jridgewell/trace-mapping" "^0.3.28"
     commander "^6.2.0"
