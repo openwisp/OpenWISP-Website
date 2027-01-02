@@ -20,9 +20,7 @@ module.exports = {
     pruneVar(),
     // compress css variables
     varCompress(),
-    // minify css
-    cssnano({
-      preset: "default",
-    }),
+    // Minify for the modern browsers targeted by cssnano's default preset.
+    cssnano(),
   ],
 };
